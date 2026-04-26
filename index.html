@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox & Grid Layout - Guía Visual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Flexbox & CSS Grid</h1>
+        <p>Ejemplos prácticos</p>
+    </header>
+
+    <main>
+        <!-- SECCION FLEXBOX -->
+        <section class="section">
+            <h2>FLEXBOX</h2>
+
+            <!-- Ejemplo 1: display: flex -->
+            <div class="example-card">
+                <h3>1. display: flex;</h3>
+                <p>Convierte un elemento en contenedor flex, sus hijos pasan a estar en línea por defecto</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>HTML</h4>
+                        <pre><div class="padre-flex">
+  <div class="hijo">1</div>
+  <div class="hijo">2</div>
+  <div class="hijo">3</div>
+</div></pre>
+                    </div>
+
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>.padre-flex {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid #2563eb;
+}</pre>
+                    </div>
+                </div>
+
+                <h4>Resultado:</h4>
+                <div class="padre-flex demo-1">
+                    <div class="hijo">1</div>
+                    <div class="hijo">2</div>
+                    <div class="hijo">3</div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 2: flex-direction -->
+            <div class="example-card">
+                <h3>2. flex-direction</h3>
+                <p>Define la dirección principal de los elementos</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>flex-direction: row; /* valor por defecto */
+flex-direction: column;
+flex-direction: row-reverse;
+flex-direction: column-reverse;</pre>
+                    </div>
+                </div>
+
+                <div class="demo-row">
+                    <div>
+                        <h5>row (normal)</h5>
+                        <div class="padre-flex demo-2-row">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>row-reverse (invertido)</h5>
+                        <div class="padre-flex demo-2-row-reverse">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-row" style="margin-top: 24px;">
+                    <div>
+                        <h5>column (normal)</h5>
+                        <div class="padre-flex demo-2-column">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>column-reverse (invertido)</h5>
+                        <div class="padre-flex demo-2-column-reverse">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 3: justify-content -->
+            <div class="example-card">
+                <h3>3. justify-content</h3>
+                <p>Alinea elementos sobre el eje principal</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>justify-content: flex-start;
+justify-content: center;
+justify-content: flex-end;
+justify-content: space-between;
+justify-content: space-around;
+justify-content: space-evenly;</pre>
+                    </div>
+                </div>
+
+                <div class="demo-row">
+                    <div>
+                        <h5>flex-start (defecto)</h5>
+                        <div class="padre-flex demo-3-start">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>center</h5>
+                        <div class="padre-flex demo-3-center">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-row" style="margin-top: 20px;">
+                    <div>
+                        <h5>flex-end</h5>
+                        <div class="padre-flex demo-3-end">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>space-between</h5>
+                        <div class="padre-flex demo-3-between">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-row" style="margin-top: 20px;">
+                    <div>
+                        <h5>space-around</h5>
+                        <div class="padre-flex demo-3-around">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>space-evenly</h5>
+                        <div class="padre-flex demo-3-evenly">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 4: align-items -->
+            <div class="example-card">
+                <h3>4. align-items</h3>
+                <p>Alinea elementos sobre el eje cruzado</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>align-items: stretch; /* valor por defecto */
+align-items: flex-start;
+align-items: center;
+align-items: flex-end;
+align-items: baseline;</pre>
+                    </div>
+                </div>
+
+                <div class="demo-row">
+                    <div>
+                        <h5>stretch (defecto)</h5>
+                        <div class="padre-flex demo-4-stretch">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>center</h5>
+                        <div class="padre-flex demo-4-center">
+                            <div class="hijo h-small">A</div>
+                            <div class="hijo h-medium">B</div>
+                            <div class="hijo h-large">C</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-row" style="margin-top: 20px;">
+                    <div>
+                        <h5>flex-start</h5>
+                        <div class="padre-flex demo-4-start">
+                            <div class="hijo h-small">A</div>
+                            <div class="hijo h-medium">B</div>
+                            <div class="hijo h-large">C</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>flex-end</h5>
+                        <div class="padre-flex demo-4-end">
+                            <div class="hijo h-small">A</div>
+                            <div class="hijo h-medium">B</div>
+                            <div class="hijo h-large">C</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 5: flex-wrap -->
+            <div class="example-card">
+                <h3>5. flex-wrap</h3>
+                <p>Permite que los elementos salten a la siguiente linea cuando no caben</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>flex-wrap: nowrap; /* valor por defecto */
+flex-wrap: wrap;
+flex-wrap: wrap-reverse;</pre>
+                    </div>
+                </div>
+
+                <div class="demo-row">
+                    <div>
+                        <h5>nowrap (defecto - sale del contenedor)</h5>
+                        <div class="padre-flex demo-5-nowrap">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                            <div class="hijo">D</div>
+                            <div class="hijo">E</div>
+                            <div class="hijo">F</div>
+                            <div class="hijo">G</div>
+                            <div class="hijo">H</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>wrap (salta de linea)</h5>
+                        <div class="padre-flex demo-5-wrap">
+                            <div class="hijo">A</div>
+                            <div class="hijo">B</div>
+                            <div class="hijo">C</div>
+                            <div class="hijo">D</div>
+                            <div class="hijo">E</div>
+                            <div class="hijo">F</div>
+                            <div class="hijo">G</div>
+                            <div class="hijo">H</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SECCION CSS GRID -->
+        <section class="section">
+            <h2>CSS GRID</h2>
+
+            <!-- Ejemplo 1: display: grid -->
+            <div class="example-card">
+                <h3>1. display: grid;</h3>
+                <p>Convierte un elemento en contenedor Grid, sistema bidimensional</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>HTML</h4>
+                        <pre><div class="padre-grid">
+  <div class="hijo">1</div>
+  <div class="hijo">2</div>
+  <div class="hijo">3</div>
+  <div class="hijo">4</div>
+</div></pre>
+                    </div>
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>/* PASO 1: SOLO display: grid */
+.padre-grid {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid #16a34a;
+}
+
+/* PASO 2: AGREGAMOS COLUMNAS */
+.padre-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}</pre>
+                    </div>
+                </div>
+
+                <h5>PASO 1: SOLO display: grid; (POR DEFECTO)</h5>
+                <p>Por defecto Grid crea 1 SOLA columna, todos los elementos se apilan verticalmente</p>
+                <div class="padre-grid demo-grid-default">
+                    <div class="hijo">1</div>
+                    <div class="hijo">2</div>
+                    <div class="hijo">3</div>
+                    <div class="hijo">4</div>
+                </div>
+
+                <h5 style="margin-top: 24px;">PASO 2: + grid-template-columns: 1fr 1fr 1fr;</h5>
+                <p>Ahora le decimos a Grid que cree 3 columnas de igual tamaño</p>
+                <div class="padre-grid demo-grid-1">
+                    <div class="hijo">1</div>
+                    <div class="hijo">2</div>
+                    <div class="hijo">3</div>
+                    <div class="hijo">4</div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 2: grid-template-columns / rows -->
+            <div class="example-card">
+                <h3>2. grid-template-columns & grid-template-rows</h3>
+                <p>Define la estructura de columnas y filas del grid</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>grid-template-columns: 100px 200px 1fr;
+grid-template-rows: 50px 100px auto;</pre>
+                    </div>
+                </div>
+
+                <h4>Resultado:</h4>
+                <div class="padre-grid demo-grid-2">
+                    <div class="hijo">1</div>
+                    <div class="hijo">2</div>
+                    <div class="hijo">3</div>
+                    <div class="hijo">4</div>
+                    <div class="hijo">5</div>
+                    <div class="hijo">6</div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 3: gap -->
+            <div class="example-card">
+                <h3>3. gap (espaciado)</h3>
+                <p>Espacio uniforme entre filas y columnas</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>gap: 16px;
+row-gap: 8px;
+column-gap: 24px;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 4: Posicionamiento items -->
+            <div class="example-card">
+                <h3>4. Alineamiento en Grid</h3>
+                <p>justify-items, align-items, place-items</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>justify-items: center;
+align-items: center;
+
+justify-content: center;
+align-content: center;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 5: grid area -->
+            <div class="example-card">
+                <h3>5. Grid Areas</h3>
+                <p>Nombrar areas para posicionar elementos facilmente</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>.padre-grid {
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }</pre>
+                    </div>
+                </div>
+
+                <h4>Resultado:</h4>
+                <div class="padre-grid demo-grid-areas">
+                    <div class="hijo area-header">HEADER</div>
+                    <div class="hijo area-sidebar">SIDEBAR</div>
+                    <div class="hijo area-main">MAIN</div>
+                    <div class="hijo area-footer">FOOTER</div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 6: Posicionamiento individual de items -->
+            <div class="example-card">
+                <h3>6. Alineamiento individual & Posicionamiento</h3>
+                <p>Propiedades para modificar elementos ESPECIFICOS dentro del Grid</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>/* Alineamiento individual */
+align-self: start | center | end | stretch;
+justify-self: start | center | end | stretch;
+place-self: center center;
+
+/* Posicionamiento */
+grid-column: 1 / 3;
+grid-row: 2 / 4;
+
+grid-column-start: 2;
+grid-column-end: span 2;</pre>
+                    </div>
+                </div>
+
+                <h5>Ejemplo con grid-column & align-self</h5>
+                <div class="padre-grid demo-grid-position">
+                    <div class="hijo">A</div>
+                    <div class="hijo item-span">B (ocupa 2 columnas)</div>
+                    <div class="hijo">C</div>
+                    <div class="hijo item-center">D (align-self: center)</div>
+                    <div class="hijo">E</div>
+                    <div class="hijo">F</div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 7: grid-auto-flow -->
+            <div class="example-card">
+                <h3>7. grid-auto-flow</h3>
+                <p>Define como Grid coloca automaticamente los elementos que no tienen posicion definida</p>
+                
+                <div class="demo-container">
+                    <div class="code-block">
+                        <h4>CSS</h4>
+                        <pre>grid-auto-flow: row;
+grid-auto-flow: column;
+grid-auto-flow: dense;</pre>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DIFERENCIAS -->
+        <section class="section">
+            <h2>¿Cuando usar Flexbox vs Grid?</h2>
+            <div class="compare-table">
+                <div>
+                    <h3>FLEXBOX</h3>
+                    <ul>
+                        <li>Diseños <strong>UNA DIMENSION</strong> (fila o columna)</li>
+                        <li>Distribuir espacio entre elementos</li>
+                        <li>Alinear elementos dentro de un contenedor</li>
+                        <li>Navbar, botones, tarjetas en linea</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>CSS GRID</h3>
+                    <ul>
+                        <li>Diseños <strong>DOS DIMENSIONES</strong> (filas Y columnas)</li>
+                        <li>Layouts completos de pagina</li>
+                        <li>Control exacto sobre posicionamiento</li>
+                        <li>Galerias, formularios, estructuras complejas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Guía de Flexbox & Grid </p>
+    </footer>
+
+</body>
+</html>
